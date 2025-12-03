@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hangman: PH History</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/indexrespo.css">
+
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" src="assets/audio/main.mp3" preload="auto" loop></audio>
+
+<!-- -------------------------------------------
+     LOADING SCREEN
+------------------------------------------- -->
+<div id="loadingScreen" class="screen active">
+  
+  <div class="progress-bar-container">
+    <div class="rope"></div> <!-- Rope animation -->
+    <div class="progress-bar">
+      
+      <div class="progress-fill"></div>
+      
+    </div>
+    <p id="loadingLabel">Loading Hangman...</p>
+    <p id="tapText">Tap anywhere to continue</p>
+  </div>
+</div>
+
+<!-- -------------------------------------------
+     SPLASH SCREEN
+------------------------------------------- -->
+<div id="splashScreen" class="screen">
+  <div class="splash-container">
+    <div class="splash-title-main">HANGMAN: PHILIPPINE HISTORY EDITION</div>
+    <div class="splash-title-sub">BSIT 4A 2025</div>
+  </div>
+</div>
+
+<!-- -------------------------------------------
+     HOME SCREEN
+------------------------------------------- -->
+<div id="homeScreen" class="screen">
+  <div id="topIcons">
+    <button id="homeMusicToggle" class="icon-btn">🎵</button>
+    <button id="dashboardBtn" class="icon-btn">📁</button>
+    
+    <!-- Dropdown -->
+    <div id="dashboardMenu" class="dropdown-menu">
+      <button class="dropdown-item" id="menuScoreboard">📊 Scoreboard</button>
+      <button class="dropdown-item" id="menuCredits">🎬 Credits</button>
+      <button class="dropdown-item" id="menuDevelopers">👥 Developers</button>
+    </div>
+  
+  </div>
+  
+  <div class="container">
+    <h1>Hangman: PH History Edition</h1>
+    <button class="btn" id="spainBtn">Spain Period</button>
+    <button class="btn" id="americaBtn">American Period</button>
+    <button class="btn" id="japanBtn">Japanese Period</button>
+    <button class="btn exit" id="exitBtn">Exit</button>
+  </div>
+</div>
+
+<!-- SCOREBOARD MODAL -->
+<div id="scoreModal" class="modal-overlay">
+  <div class="modal-box">
+    <h2>Scoreboard</h2>
+
+    <p>Spain Period: <span id="scoreSpain">0 00:00</span></p>
+    <p>American Period: <span id="scoreAmerica">0 00:00</span></p>
+    <p>Japanese Period: <span id="scoreJapan">0 00:00</span></p>
+    <hr style="margin: 10px 0; border: 1px dashed #333;">
+    <p><strong>Total Score:</strong> <span id="scoreTotal">0</span></p>
+    <p><strong>Overall Time:</strong> <span id="overallTime">00:00</span></p>
+    <p><strong>Best Score:</strong> <span id="scoreBest">0</span></p>
+
+    <button class="reset-btn" id="resetScores">Reset Progress</button>
+    <button class="btn" id="closeScore">Close</button>
+  </div>
+</div>
+
+<!-- CREDITS MODAL -->
+<!-- CREDITS MODAL -->
+<div id="creditsModal" class="modal-overlay">
+  <div class="modal-box">
+    <h2>Credits</h2>
+    
+    <div class="carousel">
+      <div class="carousel-slide active" id="slide1">
+        <h3>Spanish Period Sources</h3>
+        <ul>
+          <li>Responses to Spanish Colonialism and the Weaving of National Consciousness PDF - Ma'am Dariebel</li>
+          <li>16th Century Filipinos and Life Under Spanish Colonization PDF - Ma'am Dariebel</li>
+          <li>Philippines Under Spain PPT - Ma'am Dariebel</li>
+        </ul>
+      </div>
+      
+      <div class="carousel-slide" id="slide2">
+        <h3>American Period Sources</h3>
+        <ul>
+          <li>Philippine Revolution and American Intervention PPT - Ma'am Dariebel</li>
+          <li>The Philippine-American War PPT - Ma'am Dariebel</li>
+        </ul>
+      </div>
+      
+      <div class="carousel-slide" id="slide3">
+        <h3>Japanese Period Sources</h3>
+        <ul>
+          <li>World War II in the Philippines PDF - Ma'am Dariebel</li>
+        </ul>
+      </div>
+      
+      <div class="carousel-slide" id="slide4">
+        <h3>Music & Sound Effects</h3>
+        <ul>
+          <li>Background Music: Little Saturday – The Fly Guy Give – Topic (<a href="https://youtu.be/kInl40qTJJQ" target="_blank">Link</a>)</li>
+          <li>Bubble Pop 02 – Universfield (<a href="https://pixabay.com/sound-effects/bubble-pop-02-293341/" target="_blank">Link</a>)</li>
+          <li>Stickman Death – Shawarma (<a href="https://youtu.be/t9AZmQ7x1u0" target="_blank">Link</a>)</li>
+          <li>Rope Tighten Knot 5 – floraphonic (<a href="https://pixabay.com/sound-effects/rope-tighten-knot-5-199791/" target="_blank">Link</a>)</li>
+          <li>Cartoon Victory Sound Effect – Sound Effect Database (<a href="https://youtu.be/aSsi80t_KMI" target="_blank">Link</a>)</li>
+          <li>Correct Choice – freesound_community (<a href="https://pixabay.com/sound-effects/correct-choice-43861/" target="_blank">Link</a>)</li>
+        </ul>
+      </div>
+
+      <div class="carousel-slide" id="slide5">
+        <h3>Music & Sound Effects</h3>
+        <ul>
+          <li>Error/Mistake – Lesiakower (<a href="https://pixabay.com/sound-effects/error-mistake-sound-effect-incorrect-answer-437420/" target="_blank">Link</a>)</li>
+          <li>Open Drawer – Rocotilos (<a href="https://pixabay.com/sound-effects/open-drawer-85791/" target="_blank">Link</a>)</li>
+          <li>Drawer Close – DavidGallie (<a href="https://pixabay.com/sound-effects/drawer-close-140493/" target="_blank">Link</a>)</li>
+          <li>Spanish Guitar – 5XBeatz (<a href="https://pixabay.com/music/acoustic-group-spanish-guitar-208363/" target="_blank">Link</a>)</li>
+          <li>Kyoto River – FASSounds (<a href="https://pixabay.com/music/beats-kyoto-river-lofi-japan-food-background-music-265430/" target="_blank">Link</a>)</li>
+          <li>America American Americana Texas Music – original_soundtrack (<a href="https://pixabay.com/music/modern-country-america-american-americana-texas-music-413515/" target="_blank">Link</a>)</li>
+        </ul>
+      </div>
+      
+      <div class="carousel-slide" id="slide6">
+        <h3>Images & GIFs</h3>
+        <ul>
+          <li>Spain Period: City of Spain, Roblox</li>
+          <li>American Period: Canada, United States of America, Mexico Obby, Roblox</li>
+          <li>Japan Period: Mount Japan, Roblox</li>
+        </ul>
+      </div>
+      
+      <!-- Navigation -->
+      <button class="carousel-btn prev" id="prevSlide">❮</button>
+      <button class="carousel-btn next" id="nextSlide">❯</button>
+    </div>
+
+    <button class="btn" id="closeCredits">Close</button>
+  </div>
+</div>
+
+
+<!-- DEVELOPERS MODAL -->
+<div id="devModal" class="modal-overlay">
+  <div class="modal-box">
+    <h2>Developers</h2>
+    <p>
+      Badian, Kathrin Angel<br>
+      Badol, Analyn Mae<br>
+      Cañero, Erika<br>
+      Caligtan, Sheena <br>
+      Dipidip, Wilbel<br>
+      Joseph, Rochelle  <br>
+      Marchan, Kemberly<br>
+      Rafael, Bianca Rayden Liway 
+    </p>
+    <button class="btn" id="closeDev">Close</button>
+  </div>
+</div>
+
+
+<script>
+/* Elements */
+const loadingScreen = document.getElementById("loadingScreen");
+const splashScreen  = document.getElementById("splashScreen");
+const homeScreen    = document.getElementById("homeScreen");
+const progressFill  = document.querySelector(".progress-fill");
+const tapText       = document.getElementById("tapText");
+const bgMusic       = document.getElementById("bgMusic");
+bgMusic.volume = 0.8;
+const musicBtn      = document.getElementById("homeMusicToggle");
+const dashBtn = document.getElementById("dashboardBtn");
+const dashMenu = document.getElementById("dashboardMenu");
+const scoreModal = document.getElementById("scoreModal");
+const closeScore = document.getElementById("closeScore");
+const creditsModal = document.getElementById("creditsModal");
+const devModal = document.getElementById("devModal");
+
+// Menu sound effects
+const menuOpenSound  = new Audio('assets/audio/menuOpen.mp3');
+const menuCloseSound = new Audio('assets/audio/menuClose.mp3');
+menuOpenSound.volume = 0.6;
+menuCloseSound.volume = 0.6;
+
+const btnSound = new Audio('assets/audio/button.mp3');
+btnSound.volume =0.8;
+
+let musicEnabled = true;
+let musicStarted = false;
+
+const rope = document.querySelector(".rope");
+
+function smoothProgress() {
+  if (progress < 100) {
+    progress += 0.5;
+    progressFill.style.width = progress + "%";
+
+    // Move the rope along the fill
+    const barWidth = document.querySelector(".progress-bar").offsetWidth;
+    rope.style.left = `${(progress / 100) * barWidth - 10}px`; // -10px to center rope
+
+    requestAnimationFrame(smoothProgress);
+  } else {
+    tapText.classList.add("show");
+    document.body.addEventListener("click", () => {
+      loadingScreen.classList.remove("active");
+      splashScreen.classList.add("active");
+
+      setTimeout(() => {
+        splashScreen.classList.remove("active");
+        homeScreen.classList.add("active");
+      }, 5000);
+    }, { once: true });
+  }
+}
+
+// CAROUSEL CREDDIITT
+let currentSlide = 0;
+const slides = document.querySelectorAll(".carousel-slide");
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === index);
+  });
+}
+
+document.getElementById("prevSlide").addEventListener("click", () => {
+  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+  showSlide(currentSlide);
+});
+
+document.getElementById("nextSlide").addEventListener("click", () => {
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+});
+
+
+// -------------------------------
+// DASHBOARD DROPDOWN
+// -------------------------------
+
+dashBtn.addEventListener("click", () => {
+  if (dashMenu.classList.contains("show")) {
+    dashMenu.classList.remove("show");
+    menuCloseSound.play();
+    setTimeout(() => (dashMenu.style.display = "none"), 200);
+  } else {
+    dashMenu.style.display = "flex";
+    menuOpenSound.play();
+    setTimeout(() => dashMenu.classList.add("show"), 10);
+  }
+});
+
+
+// Hide dropdown on outside click
+document.addEventListener("click", (e) => {
+ // Hide dropdown on outside click
+if (!dashBtn.contains(e.target) && !dashMenu.contains(e.target)) {
+  if(dashMenu.classList.contains("show")) menuCloseSound.play();
+  dashMenu.classList.remove("show");
+  setTimeout(() => (dashMenu.style.display = "none"), 200);
+}
+
+});
+// -------------------------------
+// SCOREBOARD MODAL
+// -------------------------------
+function updateDashboardScores() {
+  // Scores
+  const spainScore   = parseInt(localStorage.getItem('scoreSpain')) || 0;
+  const americaScore = parseInt(localStorage.getItem('scoreAmerica')) || 0;
+  const japanScore   = parseInt(localStorage.getItem('scoreJapan')) || 0;
+
+  // Times (in seconds)
+  const spainTime   = parseInt(localStorage.getItem('scoreTimeSpain')) || 0;
+  const americaTime = parseInt(localStorage.getItem('scoreTimeAmerica')) || 0;
+  const japanTime   = parseInt(localStorage.getItem('scoreTimeJapan')) || 0;
+
+  const totalScore = spainScore + americaScore + japanScore;
+  const totalTime  = spainTime + americaTime + japanTime;
+  
+   // Format seconds → mm:ss
+   function formatTime(sec) {
+    const minutes = Math.floor(sec / 60);
+    const seconds = sec % 60;
+    return `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+  }
+  document.getElementById('scoreSpain').textContent   = `${spainScore} | ${formatTime(spainTime)}`;
+  document.getElementById('scoreAmerica').textContent = `${americaScore} | ${formatTime(americaTime)}`;
+  document.getElementById('scoreJapan').textContent   = `${japanScore} | ${formatTime(japanTime)}`;
+  document.getElementById('scoreTotal').textContent   = totalScore;
+  document.getElementById('overallTime').textContent  = formatTime(totalTime);
+
+  // best score
+  const bestScore = parseInt(localStorage.getItem('scoreBest')) || 0;
+  if(totalScore > bestScore) localStorage.setItem('scoreBest', totalScore);
+  document.getElementById('scoreBest').textContent = Math.max(totalScore, bestScore);
+
+}
+
+// Call on page load
+window.addEventListener('DOMContentLoaded', updateDashboardScores);
+
+
+// hover sound 
+const allButtons = document.querySelectorAll("button");
+
+allButtons.forEach(btn => {
+  btn.addEventListener("mouseenter", () => {
+    // Reset sound to play from start each hover
+    btnSound.currentTime = 0;
+    btnSound.play().catch(() => {}); // catch errors in case play is blocked
+  });
+});
+
+// -------------------------------
+// SCOREBOARD MODAL OPEN
+// -------------------------------
+document.getElementById("menuScoreboard").addEventListener("click", () => {
+  dashMenu.classList.remove("show");
+  dashMenu.style.display = "none";
+
+  // Update scores first
+  updateDashboardScores();
+
+  // Show modal
+  scoreModal.classList.add("active");
+});
+
+// CLOSE MODAL
+closeScore.addEventListener("click", () => {
+  scoreModal.classList.remove("active");
+});
+
+// -------------------------------
+// RESET PROGRESS
+// -------------------------------
+const resetScores = document.getElementById("resetScores");
+
+resetScores.addEventListener("click", () => {
+  // 1. Remove all stored scores
+  localStorage.removeItem("scoreSpain");
+  localStorage.removeItem("scoreAmerica");
+  localStorage.removeItem("scoreJapan");
+  localStorage.removeItem("scoreBest");   // optional: reset best score
+  localStorage.removeItem("scoreTimeSpain");   // reset saved times if used
+  localStorage.removeItem("scoreTimeAmerica");
+  localStorage.removeItem("scoreTimeJapan");
+  localStorage.removeItem("scoreTimeTotal");
+
+  // 2. Reset in-memory variables (if you track them in your game pages)
+  levelTimes = [];            // clear level times
+  currentLevel = 0;           // reset level
+  guessedLetters = new Set(); // clear guesses
+  wrongGuesses = 0;
+
+  // 3. Update the modal immediately to reflect reset
+  document.getElementById('scoreSpain').textContent = 0;
+  document.getElementById('scoreAmerica').textContent = 0;
+  document.getElementById('scoreJapan').textContent = 0;
+  document.getElementById('scoreTotal').textContent = 0;
+  document.getElementById('scoreBest').textContent = 0;
+
+  // 4. Feedback to the user
+  resetScores.textContent = "Progress Reset ✓";
+  setTimeout(() => (resetScores.textContent = "Reset Progress"), 1500);
+});
+
+
+// -------------------------------
+// CREDITS MODAL
+// -------------------------------
+document.getElementById("menuCredits").addEventListener("click", () => {
+  dashMenu.style.display = "none";
+  creditsModal.classList.add("active");
+});
+document.getElementById("closeCredits").addEventListener("click", () => {
+  creditsModal.classList.remove("active");
+});
+
+// -------------------------------
+// DEVELOPERS MODAL
+// -------------------------------
+
+document.getElementById("menuDevelopers").addEventListener("click", () => {
+  dashMenu.style.display = "none";
+  devModal.classList.add("active");
+});
+document.getElementById("closeDev").addEventListener("click", () => {
+  devModal.classList.remove("active");
+});
+
+
+/* ---------------------------------------------------
+   MUSIC STARTS ON FIRST TAP ANYWHERE
+--------------------------------------------------- */
+function startMusicOnce() {
+  if (!musicStarted) {
+    bgMusic.volume = 0.5;
+    bgMusic.play().catch(() => {});
+    musicStarted = true;
+  }
+}
+
+document.body.addEventListener("touchstart", startMusicOnce, { once: true });
+document.body.addEventListener("mousedown", startMusicOnce, { once: true });
+
+/* ---------------------------------------------------
+   SMOOTH LOADING PROGRESS → TAP → SPLASH → HOME
+--------------------------------------------------- */
+let progress = 0;
+
+function smoothProgress() {
+  if (progress < 100) {
+    progress += 0.5;
+    progressFill.style.width = progress + "%";
+    requestAnimationFrame(smoothProgress);
+  } else {
+    tapText.classList.add("show");
+    document.body.addEventListener("click", () => {
+      loadingScreen.classList.remove("active");
+      splashScreen.classList.add("active");
+
+      setTimeout(() => {
+        splashScreen.classList.remove("active");
+        homeScreen.classList.add("active");
+      }, 5000);
+    }, { once: true });
+  }
+}
+
+smoothProgress();
+
+/* ---------------------------------------------------
+   MUSIC TOGGLE BUTTON
+--------------------------------------------------- */
+musicBtn.addEventListener("click", () => {
+  musicEnabled = !musicEnabled;
+
+  if (musicEnabled) {
+    musicBtn.textContent = "🎵";
+    bgMusic.play().catch(() => {});
+  } else {
+    musicBtn.textContent = "🔇";
+    bgMusic.pause();
+  }
+});
+
+/* ---------------------------------------------------
+   NAVIGATION BUTTONS
+--------------------------------------------------- */
+document.getElementById("spainBtn").addEventListener("click", () => {
+  bgMusic.pause();
+  btnSound.play();
+  window.location.href = "spain.html";
+});
+document.getElementById("americaBtn").addEventListener("click", () => {
+  bgMusic.pause();
+  btnSound.play();
+  window.location.href = "america.html";
+});
+document.getElementById("japanBtn").addEventListener("click", () => {
+  bgMusic.pause();
+  btnSound.play();
+  window.location.href = "japan.html";
+});
+document.getElementById("exitBtn").addEventListener("click", () => {
+  bgMusic.pause();
+  btnSound.play();
+  window.location.href = "index.html";
+});
+
+// Keep previous skip loading logic
+if(localStorage.getItem('skipLoading') === 'true'){
+  loadingScreen.classList.remove('active');
+  splashScreen.classList.remove('active');
+  homeScreen.classList.add('active');
+  localStorage.removeItem('skipLoading');
+}
+</script>
+
+</body>
+</html>

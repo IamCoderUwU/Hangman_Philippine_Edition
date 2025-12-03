@@ -1,0 +1,391 @@
+:root {
+    --accent:#294884;
+    --danger:#b52a3a;
+    --soft-green:#B9E8A2;
+    --soft-red:#E8AEA2;
+    --paper:#ffffff;
+  }
+/* -------------------------------------------
+   RESET & GLOBAL
+------------------------------------------- */
+* { box-sizing: border-box; }
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Fredoka One', cursive;
+  background-image: url('../assets/images/bg/loading.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* -------------------------------------------
+   UNIVERSAL SCREEN WRAPPER
+------------------------------------------- */
+.screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  flex-direction: column;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* -------------------------------------------
+   LOADING SCREEN
+------------------------------------------- */
+.progress-bar-container {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  text-align: center;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  border: 3px solid #a0a875;
+  border-radius: 15px;
+  background: white;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: #DCE8A2;
+  transition: width 0.3s ease;
+}
+
+#loadingLabel {
+  font-size: 1.2rem;
+  color: #294884;
+  margin-bottom: 10px;
+}
+
+/* Tap anywhere text - initially invisible but occupies space */
+#tapText {
+  font-size: 0.9rem;
+  color: #294884;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+#tapText.show {
+  opacity: 1;
+}
+
+/* -------------------------------------------
+     SPLASH SCREEN
+-------------------------------------------*/
+/* Splash titles - responsive and centered */
+#splashScreen .splash-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* vertical centering */
+  align-items: center;      /* horizontal centering */
+  height: 100%;             /* full screen */
+  text-align: center;
+  gap: 1rem;                /* space between main and sub title */
+  padding: 0;               /* remove extra padding for perfect centering */
+}
+
+#splashScreen .splash-title-main {
+  font-size: min(4rem, 3vw);
+  color: #294884;
+  text-shadow: 2px 2px #fff;
+  line-height: 1.1;
+  max-width: 90%;
+  word-wrap: break-word;
+}
+
+#splashScreen .splash-title-sub {
+  font-size: min(2rem, 1.5vw);
+  color: #294884;
+  text-shadow: 1px 1px #fff;
+  line-height: 1.2;
+  max-width: 90%;
+  word-wrap: break-word;
+}
+
+/* -------------------------------------------
+   HOME SCREEN
+------------------------------------------- */
+.container {
+  width: 90%;
+  max-width: 800px;
+  padding: 50px 30px;
+  background: rgb(255, 255, 255);
+  border-radius: 20px;
+  border: 4px dashed #5d6281;
+  box-shadow: 5px 5px 0 #5d6281;
+  text-align: center;
+  animation: floatIn 1s ease;
+}
+
+.container h1 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+/* HOME buttons */
+.btn {
+  width: 50%;
+  padding: 10px 0;
+  margin: 12px auto;
+  font-size: 1.1rem;
+  border: 3px solid #5d6281;
+  border-radius: 12px;
+  background: #A2DCE8;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #5d6281;
+  transition: 0.2s ease;
+  display: block;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #5d6281;
+}
+
+.btn.exit {
+  border-color: hsl(10, 60%, 77%);
+  background: #ffe5e5;
+  box-shadow: 3px 3px 0 #e8b8a2;
+}
+
+.btn.exit:hover {
+  box-shadow: 5px 5px 0 #b52a3a;
+}
+
+/* -------------------------------------------
+   TOP-RIGHT ICON STYLING (MATCH SPAIN ERA)
+------------------------------------------- */
+#topIcons {
+  position: fixed;
+  top: 1vw;
+  right: 1vw;
+  display: flex;
+  gap: 1vw;
+  z-index: 9999;
+}
+
+.icon-btn {
+  width: 3vw;
+  height: 3vw;
+  min-width: 45px;
+  min-height: 45px;
+  border-radius: 0.5vw;
+  border: none;
+  background: #A2DCE8;
+  box-shadow: 0.3vw 0.3vw 0 #5d6281;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.3vw;
+}
+
+/* DROPDOWN MENU */
+.dropdown-menu {
+  position: absolute;
+  top: 3.5vw;
+  right: 0;
+  background: #fffbf0;
+  border: 3px solid #5d6281;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 #5d6281;
+  display: none;
+  flex-direction: column;
+  z-index: 9999;
+  width: max-content;
+
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.dropdown-menu.show {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.dropdown-item {
+  padding: 10px 15px;
+  font-size: 1rem;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.dropdown-item:hover {
+  background: #fff9f9;
+}
+
+/* MODAL OVERLAY */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  z-index: 99999;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* MODAL BOX — 50% of screen */
+.modal-box {
+  background: #ffffff;
+  border: 4px dashed #5d6281;
+  box-shadow: 5px 5px 0 #5d6281;
+  width: 70%;
+  max-width: 450px;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+/* RESET BUTTON */
+.reset-btn {
+  margin-top: 15px;
+  padding: 10px;
+  width: 70%;
+  border: 3px solid #E8AEA2;
+  background: #ffe5e5;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 3px 3px 0 #E8AEA2;
+  transition: 0.2s ease;
+}
+
+.reset-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #b52a3a;
+}
+
+.progress-bar {
+    position: relative;
+    width: 80%;
+    height: 20px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 auto;
+  }
+  
+  /* The filling bar */
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f39c12, #e74c3c);
+    border-radius: 10px;
+    transition: width 0.2s ease;
+  }
+  
+  /* Rope animation */
+  .rope {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 20px;
+    height: 90px;
+    background: repeating-linear-gradient(
+      to bottom,
+      #964B00,
+      #964B00 4px,
+      #fff 4px,
+      #fff 6px
+    );
+    border-radius: 10px;
+    transform-origin: top center;
+    animation: sway 1s infinite alternate ease-in-out;
+    pointer-events: none;
+  }
+  
+  /* Sway motion */
+  @keyframes sway {
+    0%   { transform: rotate(-15deg); }
+    50%  { transform: rotate(0deg); }
+    100% { transform: rotate(15deg); }
+  }
+  
+  .carousel {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    padding: 25px;
+  }
+  
+  .carousel-slide {
+    display: none;
+    padding: 10px;
+    animation: fadeIn 0.5s ease;
+    text-align: left;
+  }
+  
+  .carousel-slide.active {
+    display: block;
+  }
+  
+  /* Navigation buttons */
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background:var(--soft-green); 
+    border:0.2vw solid #388e3c; 
+    color:#222; 
+    font-size: 20px;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .carousel-btn.prev {
+    left: 2px;
+  }
+  .carousel-btn.next {
+    right: 2px;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
